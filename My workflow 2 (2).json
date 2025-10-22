@@ -1,0 +1,287 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        0
+      ],
+      "id": "fcdfc052-d703-427c-8b65-1df37d8cf10d",
+      "name": "WhatsApp Trigger",
+      "webhookId": "91d44645-3afc-43dc-97b0-a21c8dca37bc",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "TXa87DlNVZ3oVeIO",
+          "name": "WhatsApp OAuth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        0
+      ],
+      "id": "d5354ec5-53a4-4286-b9ef-180861911a4f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -336,
+        192
+      ],
+      "id": "6dea8d9a-3739-4643-9e23-d7f6077af5e6",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "u4zsR2rkz0keijRr",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "805210586003937",
+        "recipientPhoneNumber": "+918098221758",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        256,
+        0
+      ],
+      "id": "6c496e8a-fd2d-47c7-a740-1041b4ac3d1a",
+      "name": "Send message",
+      "webhookId": "40e985b6-beed-43f6-972e-99c749705026",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "u8hsEKA32vFBhvld",
+          "name": "WhatsApp account 6"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1klZrEUQxOwMQW6x57E1lP_o34cApYENy-_xMw5HfhkI/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1klZrEUQxOwMQW6x57E1lP_o34cApYENy-_xMw5HfhkI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -176,
+        224
+      ],
+      "id": "357221bf-23b7-463c-a175-c181e390eb75",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PgHEdQP3xJRVHvBM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1klZrEUQxOwMQW6x57E1lP_o34cApYENy-_xMw5HfhkI/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1klZrEUQxOwMQW6x57E1lP_o34cApYENy-_xMw5HfhkI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        240
+      ],
+      "id": "5bd81c46-f712-4a65-9b92-9e04f07443ee",
+      "name": "Get Transcation by status",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PgHEdQP3xJRVHvBM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1klZrEUQxOwMQW6x57E1lP_o34cApYENy-_xMw5HfhkI/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1klZrEUQxOwMQW6x57E1lP_o34cApYENy-_xMw5HfhkI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        240
+      ],
+      "id": "06d3253f-5768-49f2-9a00-b6c71b63afe8",
+      "name": "Get Transcation by product name",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PgHEdQP3xJRVHvBM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        288,
+        240
+      ],
+      "id": "a7a853e2-09bf-4579-8181-87e2a0890aa0",
+      "name": "Calculator"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Transcation by status": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Transcation by product name": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "af7bff36-e9cd-4922-b127-afb3bff8ee32",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "81460effd617f5eaedc40400bb9dcbc72f9d429a1147092e32f5a53a8ef7aeb2"
+  },
+  "id": "0fqc2hs0Emz7ZasY",
+  "tags": []
+}
